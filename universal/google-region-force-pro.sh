@@ -2,7 +2,7 @@
 # Google Region Force PRO v4.1 — regional alignment and honest diagnostics.
 # This script cannot change browser/device geolocation or Google's IP reputation.
 set -Eeuo pipefail
-VERSION="4.1"
+SCRIPT_VERSION="4.1"
 STATE_DIR="/var/lib/google-region-force"
 BACKUP_DIR="/var/backups/google-region-force"
 LOG_FILE="/var/log/google-region-force.log"
@@ -76,7 +76,7 @@ PUBLIC_IP="$(jq -r '.ip // empty' <<<"$WHO" 2>/dev/null || true)"
 [[ -n "$PUBLIC_IP" ]] || PUBLIC_IP="$(jq -r '.ip // empty' <<<"$INFO" 2>/dev/null || true)"
 [[ -n "$PUBLIC_IP" ]] || PUBLIC_IP="$(jq -r '.ip // empty' <<<"$API" 2>/dev/null || true)"
 
-log "Google Region Force PRO v$VERSION"
+log "Google Region Force PRO v$SCRIPT_VERSION"
 log "Public IPv4: ${PUBLIC_IP:-unavailable}"
 log "ipwho.is: ${WHO_CC:-unavailable}; ${WHO_REGION:-unknown}; ${WHO_CITY:-unknown}; timezone ${WHO_TZ:-unknown}"
 log "ipapi.co: ${API_CC:-unavailable}; timezone ${API_TZ:-unknown}"
@@ -135,7 +135,7 @@ if [[ "$CHECK_ONLY" == 0 ]]; then
 fi
 
 echo
-echo "========== GOOGLE REGION DIAGNOSTICS v$VERSION =========="
+echo "========== GOOGLE REGION DIAGNOSTICS v$SCRIPT_VERSION =========="
 echo "Public IP: ${PUBLIC_IP:-unknown}"
 echo "GeoIP target: $TARGET_COUNTRY"
 echo "System timezone: $(timedatectl show -p Timezone --value 2>/dev/null || true)"
