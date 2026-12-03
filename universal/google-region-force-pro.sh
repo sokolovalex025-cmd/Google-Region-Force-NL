@@ -121,11 +121,12 @@ if [[ "$CHECK_ONLY" == 0 ]]; then
     done < <(locale -a 2>/dev/null || true)
     if [[ "$installed" != 1 ]]; then
       locale_line="$LOCALE_OVERRIDE UTF-8"
-      if grep -Fqx "$locale_line" /etc/locale.gen 2>/dev/null; then
-        sed -i "s|^#\?${locale_line//./\\.}$|${locale_line}|" /etc/locale.gen
+      locale_pattern="${LOCALE_OVERRIDE//./\\.}"
+      if grep -Eq "^[#[:space:]]*${locale_pattern}[[:space:]]+UTF-8[[:space:]]*$" /etc/locale.gen 2>/dev/null; then
+        sed -i -E "s|^[#[:space:]]*(${locale_pattern}[[:space:]]+UTF-8)[[:space:]]*$|\\1|" /etc/locale.gen
         locale-gen "$LOCALE_OVERRIDE"
       else
-        die "Locale $LOCALE_OVERRIDE is not enabled in /etc/locale.gen; no locale change made."
+        die "Locale $LOCALE_OVERRIDE is not listed in /etc/locale.gen; no locale change made."
       fi
     fi
     update-locale LANG="$LOCALE_OVERRIDE"
