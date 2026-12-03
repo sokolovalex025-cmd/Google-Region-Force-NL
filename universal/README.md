@@ -1,8 +1,10 @@
-# Google Region Force PRO v4.0 — Universal
+# Google Region Force PRO v4.1 — Universal
 
-Универсальная версия для VPS на Ubuntu 22.04/24.04. Поддерживает автоматическое определение страны и ручной выбор целевого региона.
+Универсальный скрипт для Ubuntu 22.04/24.04: проверяет публичный IP и несколько GeoIP-баз, при необходимости настраивает часовой пояс и системную локаль, диагностирует доступность Google/YouTube/Gemini, DNS и IPv6.
 
-## Установка одной командой
+> Важно: скрипт не подменяет публичный IP, не меняет его репутацию и не может изменить геолокацию Chrome, Windows, GPS, Google Maps или страну Google-аккаунта. HTTP 200 от Gemini означает только доступность страницы, а SG_REL в ответе Google Search не является доказательством страны.
+
+## Установка
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sokolovalex025-cmd/Google-Region-Force-NL/main/universal/install.sh | sudo bash
@@ -23,7 +25,8 @@ curl -fsSL https://raw.githubusercontent.com/sokolovalex025-cmd/Google-Region-Fo
 curl -fsSL https://raw.githubusercontent.com/sokolovalex025-cmd/Google-Region-Force-NL/main/universal/install.sh | sudo bash -s -- --country DE --timezone Europe/Berlin
 ```
 
-Проверка без изменений:
+## Проверка без изменений
+
 ```bash
 sudo google-region-force-pro --check
 ```
@@ -35,17 +38,18 @@ sudo google-region-force-pro --country SE
 sudo google-region-force-pro --country NL --timezone Europe/Amsterdam --locale nl_NL.UTF-8
 ```
 
-## Возможности
+## Что проверяется
 
-- Определение публичного IP и страны по нескольким GeoIP-источникам.
-- Автоматический регион или ручной `--country CODE`.
-- Настройка часового пояса; локаль меняется только по явному `--locale`.
-- Проверка DNS, IPv6 и доступности Google Search, YouTube, Gemini и Google Accounts.
+- Публичный IPv4 и сведения ipwho.is, ipapi.co, ipinfo.io.
+- Расхождения между GeoIP-провайдерами и организация IP.
+- Системные часовой пояс и локаль.
+- HTTP-доступность Google, YouTube, Gemini и Google Accounts.
+- Ответ Google Search на автоматический запрос (включая диагностический маркер SG_REL).
+- DNS и доступность IPv6.
 - Резервные копии системных файлов и журнал выполнения.
-- Не меняет DNS-серверы, маршруты, firewall, Netplan, cloud-init, Docker, Xray, OpenVPN, WireGuard или AntiZapret.
+
+Скрипт не меняет DNS-серверы, маршруты, firewall, Netplan, cloud-init, Docker, Xray, OpenVPN, WireGuard или AntiZapret. При обычном запуске меняет только часовой пояс и явно указанную локаль.
 
 ## Ограничения
 
-Скрипт не подменяет публичный IP и не меняет его регистрацию в GeoIP-базах. Он не гарантирует, какую страну определит Google: сервис может учитывать IP-репутацию, данные аккаунта, cookies, язык браузера и другие сигналы. HTTP-проверка Gemini показывает доступность сайта, а не доступность Gemini для конкретного аккаунта.
-
-Таргет: Ubuntu 22.04/24.04. Установщик выполняет `bash -n` перед установкой.
+Google может учитывать IP-репутацию, собственные GeoIP-данные, cookies, аккаунт, язык браузера и другие сигналы. Геолокация браузера может поступать от Windows, Wi-Fi или служб геолокации устройства. Эти источники недоступны VPS-скрипту. Для них нужна отдельная проверка на клиентском компьютере.
